@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>متجر محمود رائد — متجر التطبيقات والأدوات الرقمية</title>
+  <meta
+    name="description"
+    content="متجر محمود رائد الرسمي لتحميل وتصفح التطبيقات والأدوات الرقمية العربية، بما في ذلك درب العراق والقوالب العراقية الذكية."
+  />
+  <meta name="theme-color" content="#040810" />
+  <link rel="icon" type="image/png" href="assets/darb-iraq.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- شريط تقدم التمرير -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- خلفية هادئة متناسقة مع هوية محمود رائد -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+    <svg class="geo-pattern" viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <pattern id="store-geo" width="120" height="120" patternUnits="userSpaceOnUse">
+          <path
+            d="M60 10 L72 34 L100 34 L80 54 L88 82 L60 66 L32 82 L40 54 L20 34 L48 34 Z"
+            fill="none"
+            stroke="rgba(16, 185, 129, 0.045)"
+            stroke-width="0.9"
+          />
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#store-geo)" />
+    </svg>
+  </div>
+
+  <!-- شريط التنقل -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="متجر محمود رائد — الرئيسية">
+        <span class="brand-mark" aria-hidden="true">م</span>
+        <span class="brand-copy">
+          <strong>متجر محمود رائد</strong>
+          <small>تطبيقات وأدوات رقمية</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="التنقل الرئيسي">
+        <a href="#home" class="nav-link active">الرئيسية</a>
+        <a href="#catalog" class="nav-link">التطبيقات</a>
+        <a href="#features" class="nav-link">مميزات المتجر</a>
+        <a href="#developer" class="nav-link">المطوّر</a>
+      </nav>
+
+      <div class="header-actions">
+        <a
+          href="https://bbbfhjhfhfhfb-creator.github.io/mahmoud-raed-portfolio/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-chip"
+          title="العودة إلى الموقع الشخصي"
+        >
+          <span>موقعي الشخصي</span>
+        </a>
+        <button
+          type="button"
+          class="btn-manage"
+          id="manager-open-btn"
+          aria-label="إدارة التطبيقات محلياً"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 5v14M5 12h14" stroke-linecap="round" />
+          </svg>
+          <span>إدارة المتجر</span>
+        </button>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="فتح القائمة"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+      <a href="#home" class="mobile-link">الرئيسية</a>
+      <a href="#catalog" class="mobile-link">التطبيقات</a>
+      <a href="#features" class="mobile-link">مميزات المتجر</a>
+      <a href="#developer" class="mobile-link">المطوّر</a>
+      <a
+        href="https://bbbfhjhfhfhfb-creator.github.io/mahmoud-raed-portfolio/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mobile-link"
+      >موقعي الشخصي</a>
+      <button type="button" class="mobile-manage-btn" id="mobile-manager-btn">إدارة المتجر وإضافة تطبيق</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- الواجهة الرئيسية المميزة -->
+    <section class="hero-section" id="home">
+      <div class="container">
+        <div class="hero-heading-row reveal">
+          <div class="kicker">
+            <span class="kicker-line" aria-hidden="true"></span>
+            <span>المنصة الرسمية لتحميل التطبيقات</span>
+          </div>
+          <h1 class="hero-title">متجر محمود رائد</h1>
+          <p class="hero-subtitle">
+            منصة عربية سريعة وأنيقة لاكتشاف وتحميل التطبيقات والأدوات الرقمية المصممة خصيصاً
+            للمستخدم العراقي والعربي بروابط مباشرة ولقطات شاشة واضحة.
+          </p>
+        </div>
+
+        <!-- عرض التطبيق المميز (تفاعلي) -->
+        <div class="spotlight glass-surface reveal" id="spotlight-card" aria-live="polite">
+          <div class="spotlight-copy">
+            <div class="spotlight-top-row">
+              <span class="spotlight-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M12 2l2.9 5.9L21 8.8l-4.5 4.4 1.1 6.3L12 16.5l-5.6 3 1.1-6.3L3 8.8l6.1-.9L12 2z" stroke-linejoin="round" />
+                </svg>
+                <span>تطبيق مميز</span>
+              </span>
+              <span class="spotlight-cat" id="spotlight-cat">خرائط وملاحة</span>
+            </div>
+
+            <div class="spotlight-brand">
+              <img id="spotlight-icon" src="assets/darb-iraq.png" alt="أيقونة تطبيق درب العراق" class="spotlight-app-icon" />
+              <div>
+                <h2 id="spotlight-title">درب العراق</h2>
+                <span class="spotlight-tagline" id="spotlight-tagline">طريقك · دليلك · أمانك</span>
+              </div>
+            </div>
+
+            <p class="spotlight-desc" id="spotlight-desc"></p>
+
+            <div class="spotlight-highlights" id="spotlight-highlights"></div>
+
+            <div class="spotlight-actions">
+              <a
+                id="spotlight-download"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+              >
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+                  <path d="M12 3v12m0 0l-5-5m5 5l5-5M5 20h14" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>تحميل التطبيق الآن</span>
+              </a>
+              <button type="button" class="btn btn-secondary" id="spotlight-details-btn">
+                <span>التفاصيل واللقطات</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="spotlight-visual" aria-label="معاينة لقطات التطبيق المميز">
+            <div class="phone-fan">
+              <div class="phone-frame phone-back">
+                <img id="spotlight-screen-2" src="assets/darb-screen-2.jpg" alt="" loading="eager" />
+              </div>
+              <div class="phone-frame phone-front">
+                <img id="spotlight-screen-1" src="assets/darb-screen-1.jpg" alt="" loading="eager" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- أزرار التبديل بين التطبيقات المميزة + إحصائيات سريعة -->
+        <div class="spotlight-bar reveal">
+          <div class="spotlight-tabs" id="spotlight-tabs" role="tablist" aria-label="التبديل بين التطبيقات المميزة"></div>
+
+          <div class="store-stats" aria-label="ملخص المتجر">
+            <div class="stat-pill">
+              <strong id="stat-total">2</strong>
+              <span>تطبيقات متاحة</span>
+            </div>
+            <div class="stat-pill">
+              <strong id="stat-screens">8</strong>
+              <span>لقطات شاشة حقيقية</span>
+            </div>
+            <div class="stat-pill">
+              <strong id="stat-favs">0</strong>
+              <span>في المفضلة</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- مكتبة التطبيقات -->
+    <section class="section" id="catalog">
+      <div class="container">
+        <div class="catalog-header reveal">
+          <div>
+            <div class="kicker">
+              <span class="kicker-line" aria-hidden="true"></span>
+              <span>المكتبة الكاملة</span>
+            </div>
+            <h2 class="section-title">تطبيقات المتجر</h2>
+            <p class="section-desc">ابحث أو صفِّ حسب التصنيف، واستعرض لقطات الشاشة الحقيقية قبل التحميل المباشر.</p>
+          </div>
+        </div>
+
+        <!-- شريط البحث والترتيب والتصنيفات -->
+        <div class="toolbar glass-surface reveal">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M21 21l-4.3-4.3" stroke-linecap="round" />
+            </svg>
+            <input
+              type="search"
+              id="search-input"
+              placeholder="ابحث باسم التطبيق أو الوصف أو التصنيف..."
+              aria-label="البحث في التطبيقات"
+            />
+            <button type="button" class="search-clear" id="search-clear" aria-label="مسح البحث" hidden>×</button>
+          </div>
+
+          <div class="sort-box">
+            <label for="sort-select">ترتيب حسب:</label>
+            <select id="sort-select" aria-label="ترتيب التطبيقات">
+              <option value="featured">المميز أولاً</option>
+              <option value="newest">الأحدث إضافة</option>
+              <option value="name">الاسم (أ - ي)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filter-row reveal" id="category-filters" role="tablist" aria-label="تصنيفات التطبيقات">
+          <button type="button" class="filter-pill active" data-category="الكل" role="tab" aria-selected="true">الكل</button>
+          <button type="button" class="filter-pill" data-category="خرائط وملاحة" role="tab" aria-selected="false">خرائط وملاحة</button>
+          <button type="button" class="filter-pill" data-category="إنتاجية" role="tab" aria-selected="false">إنتاجية</button>
+          <button type="button" class="filter-pill" data-category="تعليم" role="tab" aria-selected="false">تعليم</button>
+          <button type="button" class="filter-pill" data-category="أدوات" role="tab" aria-selected="false">أدوات</button>
+          <button type="button" class="filter-pill filter-pill-fav" data-category="المفضلة" role="tab" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 20.5l-7.2-6.8A4.8 4.8 0 0 1 11.6 7l.4.4.4-.4a4.8 4.8 0 0 1 6.8 6.7L12 20.5z" stroke-linejoin="round" />
+            </svg>
+            <span>المفضلة</span>
+            <span class="fav-count-dot" id="fav-filter-count">0</span>
+          </button>
+        </div>
+
+        <div class="apps-grid" id="apps-grid"></div>
+
+        <div class="empty-state glass-surface" id="empty-state" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M21 21l-4.3-4.3" stroke-linecap="round" />
+          </svg>
+          <h3>لا توجد تطبيقات مطابقة</h3>
+          <p id="empty-state-text">جرّب تعديل كلمة البحث أو اختيار تصنيف آخر لعرض التطبيقات المتاحة.</p>
+          <button type="button" class="btn btn-secondary" id="reset-filters-btn">عرض جميع التطبيقات</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- مميزات المتجر -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="kicker">
+            <span class="kicker-line" aria-hidden="true"></span>
+            <span>تجربة أفضل</span>
+          </div>
+          <h2 class="section-title">لماذا متجر محمود رائد؟</h2>
+          <p class="section-desc">صُمّم المتجر ليكون أسرع وأوضح وأكثر تنظيماً من صفحات التحميل التقليدية.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card glass-surface reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <path d="M12 3v12m0 0l-5-5m5 5l5-5M5 20h14" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3>روابط تحميل مباشرة</h3>
+            <p>انتقال مباشر وآمن إلى رابط التحميل المعتمد لكل تطبيق بدون إعلانات مزعجة أو خطوات إضافية.</p>
+          </article>
+
+          <article class="feature-card glass-surface reveal reveal-delay-1">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <rect x="4" y="3" width="16" height="18" rx="2.5" />
+                <path d="M8 15l2.5-3 2 2 3.5-4.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3>معاينة حقيقية للشاشات</h3>
+            <p>تصفّح لقطات شاشة حقيقية لكل تطبيق مع عارض مكبّر وتنقّل سريع بين الصور قبل التحميل.</p>
+          </article>
+
+          <article class="feature-card glass-surface reveal reveal-delay-2">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <path d="M12 20.5l-7.2-6.8A4.8 4.8 0 0 1 11.6 7l.4.4.4-.4a4.8 4.8 0 0 1 6.8 6.7L12 20.5z" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3>مفضلة ومشاركة سريعة</h3>
+            <p>احفظ تطبيقاتك المفضلة للرجوع إليها لاحقاً وانسخ رابط أي تطبيق أو شاركه بنقرة واحدة.</p>
+          </article>
+
+          <article class="feature-card glass-surface reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <rect x="3" y="4" width="18" height="16" rx="2.5" />
+                <path d="M8 10h8M8 14h5" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3>إدارة وتصدير مرن</h3>
+            <p>لوحة إدارة محلية تتيح إضافة تطبيقات جديدة أو تعديلها مع تصدير واستيراد نسخة احتياطية بسهولة.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- عن المطوّر -->
+    <section class="section" id="developer">
+      <div class="container">
+        <div class="developer-card glass-surface reveal">
+          <div class="dev-photo-wrap">
+            <img
+              src="assets/mahmoud-profile.jpg"
+              alt="الصورة الشخصية للمطوّر محمود رائد"
+              class="dev-photo"
+              loading="lazy"
+            />
+          </div>
+
+          <div class="dev-content">
+            <div class="kicker">
+              <span class="kicker-line" aria-hidden="true"></span>
+              <span>المطوّر وصاحب المتجر</span>
+            </div>
+            <h2>محمود رائد</h2>
+            <p>
+              مطوّر تطبيقات فلاتر والذكاء الاصطناعي، أعمل على تصميم وبناء تطبيقات عربية عملية
+              تجمع بين سهولة الاستخدام والتقنية الحديثة لخدمة المستخدمين في العراق والعالم العربي.
+            </p>
+            <div class="dev-tags">
+              <span class="tag">فلاتر</span>
+              <span class="tag">لغة دارت</span>
+              <span class="tag">الذكاء الاصطناعي</span>
+              <span class="tag">تصميم واجهات عربية</span>
+            </div>
+            <div class="dev-actions">
+              <a
+                href="https://bbbfhjhfhfhfb-creator.github.io/mahmoud-raed-portfolio/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+              >
+                <span>زيارة موقعي الشخصي</span>
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M7 17L17 7M17 7H8M17 7v9" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+              <div class="dev-socials">
+                <a
+                  href="https://www.instagram.com/bbbfhjhfhfhfb?evlk=MWxrM25yNGR4OHE4Mg=="
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="social-icon-btn"
+                  aria-label="إنستغرام"
+                  title="إنستغرام"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="5" />
+                    <circle cx="12" cy="12" r="4" />
+                    <circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" stroke="none" />
+                  </svg>
+                </a>
+                <a
+                  href="https://youtube.com/@bbbfhjhfhfhfb?si=2YgX1raIjG0UiDjQ"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="social-icon-btn"
+                  aria-label="يوتيوب"
+                  title="يوتيوب"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                    <rect x="2.5" y="5" width="19" height="14" rx="4" />
+                    <path d="M10 9.5l5 2.5-5 2.5v-5z" fill="currentColor" stroke="none" />
+                  </svg>
+                </a>
+                <a
+                  href="https://www.tiktok.com/@s_s_akkj?_r=1&_t=ZS-9CTR6FJBJ7U"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="social-icon-btn"
+                  aria-label="تيك توك"
+                  title="تيك توك"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                    <path d="M14 4v10.2a3.3 3.3 0 1 1-2.6-3.22" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M14 4c.6 2.5 2.4 4.3 5 4.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- التذييل -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark brand-mark-sm" aria-hidden="true">م</span>
+        <span>متجر محمود رائد — جميع الحقوق محفوظة © 2026</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://bbbfhjhfhfhfb-creator.github.io/mahmoud-raed-portfolio/" target="_blank" rel="noopener noreferrer">الموقع الشخصي</a>
+        <a href="#catalog">التطبيقات</a>
+        <a href="#home">إلى الأعلى ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- نافذة تفاصيل التطبيق -->
+  <div class="modal-overlay" id="app-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-card modal-app">
+      <div class="modal-head">
+        <span id="modal-category" class="modal-cat-badge">تطبيق</span>
+        <button type="button" class="modal-close" id="app-modal-close" aria-label="إغلاق نافذة التفاصيل">×</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-app-hero">
+          <img id="modal-icon" src="assets/darb-iraq.png" alt="" class="modal-app-icon" />
+          <div class="modal-app-info">
+            <h3 id="modal-title"></h3>
+            <p id="modal-tagline" class="modal-tagline"></p>
+            <div class="modal-badges" id="modal-badges"></div>
+          </div>
+        </div>
+
+        <p id="modal-desc" class="modal-desc"></p>
+
+        <div class="modal-cta-row">
+          <a id="modal-download" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+              <path d="M12 3v12m0 0l-5-5m5 5l5-5M5 20h14" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>تحميل التطبيق الآن</span>
+          </a>
+          <button type="button" class="btn btn-secondary" id="modal-fav-btn">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 20.5l-7.2-6.8A4.8 4.8 0 0 1 11.6 7l.4.4.4-.4a4.8 4.8 0 0 1 6.8 6.7L12 20.5z" stroke-linejoin="round" />
+            </svg>
+            <span id="modal-fav-label">إضافة إلى المفضلة</span>
+          </button>
+          <button type="button" class="btn btn-secondary" id="modal-copy-btn">
+            <span>نسخ الرابط</span>
+          </button>
+        </div>
+
+        <div class="modal-note">
+          يتم التحميل عبر رابط خارجي مباشر معتمد من المطوّر. تأكد من السماح بتثبيت التطبيقات من مصدر موثوق على جهازك عند الحاجة.
+        </div>
+
+        <div class="modal-section" id="modal-features-wrap">
+          <h4>أبرز المزايا</h4>
+          <ul class="features-checklist" id="modal-features"></ul>
+        </div>
+
+        <div class="modal-section" id="modal-gallery-wrap">
+          <div class="gallery-head">
+            <h4>لقطات شاشة حقيقية</h4>
+            <span>اضغط على أي صورة لتكبيرها</span>
+          </div>
+          <div class="screenshots-grid" id="modal-screenshots"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- عارض تكبير لقطات الشاشة -->
+  <div class="modal-overlay modal-dark" id="gallery-lightbox" role="dialog" aria-modal="true" aria-label="تكبير لقطة الشاشة" hidden>
+    <div class="lightbox-shell">
+      <div class="lightbox-topbar">
+        <span id="lightbox-counter">1 / 4</span>
+        <button type="button" class="modal-close" id="lightbox-close" aria-label="إغلاق عارض الصور">×</button>
+      </div>
+      <div class="lightbox-stage">
+        <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="الصورة السابقة">›</button>
+        <img id="lightbox-img" src="" alt="لقطة شاشة مكبّرة" />
+        <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="الصورة التالية">‹</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- لوحة الإدارة المحلية المحسّنة -->
+  <div class="modal-overlay" id="manager-modal" role="dialog" aria-modal="true" aria-labelledby="manager-title" hidden>
+    <div class="modal-card modal-manager">
+      <div class="modal-head">
+        <div>
+          <span class="modal-cat-badge">إدارة محلية</span>
+          <h3 id="manager-title">إدارة تطبيقات المتجر</h3>
+        </div>
+        <button type="button" class="modal-close" id="manager-close" aria-label="إغلاق لوحة الإدارة">×</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="manager-notice">
+          <strong>تنويه مهم:</strong> التغييرات التي تضيفها هنا تُحفظ على هذا المتصفح فقط لتجربة الإدارة وتجهيز البيانات. لنشر التطبيقات الجديدة لجميع الزوار، استخدم زر <strong>تصدير نسخة احتياطية</strong> وأرسل الملف أو أضفه إلى مستودع المتجر.
+        </div>
+
+        <form class="manager-form" id="manager-form" novalidate>
+          <input type="hidden" id="edit-app-id" value="" />
+          <h4 id="manager-form-heading">إضافة تطبيق جديد</h4>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="app-name">اسم التطبيق *</label>
+              <input type="text" id="app-name" placeholder="مثال: منظّم المهام الذكي" required />
+            </div>
+            <div class="form-group">
+              <label for="app-category">التصنيف *</label>
+              <select id="app-category">
+                <option value="خرائط وملاحة">خرائط وملاحة</option>
+                <option value="إنتاجية">إنتاجية</option>
+                <option value="تعليم">تعليم</option>
+                <option value="أدوات">أدوات</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="app-tagline">وصف مختصر (شعار)</label>
+              <input type="text" id="app-tagline" placeholder="مثال: سريع · عملي · عربي" />
+            </div>
+            <div class="form-group">
+              <label for="app-badge">شارة الحالة</label>
+              <input type="text" id="app-badge" placeholder="مثال: متاح مجاناً" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="app-desc">الوصف الكامل *</label>
+            <textarea id="app-desc" rows="3" placeholder="اكتب وصفاً واضحاً لمزايا التطبيق واستخدامه..." required></textarea>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="app-link">رابط التحميل *</label>
+              <input type="url" id="app-link" placeholder="أدخل رابط التحميل المباشر" required />
+            </div>
+            <div class="form-group">
+              <label for="app-icon">رابط الأيقونة (اختياري)</label>
+              <input type="url" id="app-icon" placeholder="رابط صورة الأيقونة إن وجد" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="app-features">أبرز المزايا (سطر لكل ميزة)</label>
+            <textarea id="app-features" rows="3" placeholder="واجهة عربية سهلة الاستخدام&#10;أداء سريع على الهواتف&#10;تحديثات مستمرة"></textarea>
+          </div>
+
+          <div class="manager-form-actions">
+            <button type="submit" class="btn btn-primary" id="manager-submit-btn">إضافة التطبيق</button>
+            <button type="button" class="btn btn-secondary" id="manager-cancel-edit" hidden>إلغاء التعديل</button>
+          </div>
+        </form>
+
+        <div class="manager-backup-bar">
+          <button type="button" class="btn-chip" id="export-json-btn">تصدير نسخة احتياطية</button>
+          <label class="btn-chip file-label">
+            <span>استيراد ملف</span>
+            <input type="file" id="import-json-input" accept="application/json" hidden />
+          </label>
+          <button type="button" class="btn-chip danger-chip" id="reset-default-btn">استعادة الافتراضي</button>
+        </div>
+
+        <div class="manager-list-wrap">
+          <h4>التطبيقات الحالية (<span id="manager-count">0</span>)</h4>
+          <div class="manager-list" id="manager-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- إشعار منبثق -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

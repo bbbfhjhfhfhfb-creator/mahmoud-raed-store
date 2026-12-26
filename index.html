@@ -2,14 +2,20 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>متجر محمود رائد — متجر التطبيقات والأدوات الرقمية</title>
   <meta
     name="description"
-    content="متجر محمود رائد الرسمي لتحميل وتصفح التطبيقات والأدوات الرقمية العربية، بما في ذلك درب العراق والقوالب العراقية الذكية."
+    content="متجر محمود رائد الرسمي لتحميل وتصفح التطبيقات والأدوات الرقمية العربية، مع استوديو متكامل لإدارة التطبيقات."
   />
-  <meta name="theme-color" content="#040810" />
-  <link rel="icon" type="image/png" href="assets/darb-iraq.png" />
+  <meta name="theme-color" content="#041a18" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="متجر محمود" />
+  <link rel="icon" type="image/svg+xml" href="assets/store-favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/store-icon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/store-icon-180.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -46,7 +52,7 @@
   <header class="site-header" id="site-header">
     <div class="container header-inner">
       <a href="#home" class="brand" aria-label="متجر محمود رائد — الرئيسية">
-        <span class="brand-mark" aria-hidden="true">م</span>
+        <img src="assets/store-favicon.svg" alt="" class="brand-logo-img" />
         <span class="brand-copy">
           <strong>متجر محمود رائد</strong>
           <small>تطبيقات وأدوات رقمية</small>
@@ -70,16 +76,22 @@
         >
           <span>موقعي الشخصي</span>
         </a>
+        <button type="button" class="btn-chip" id="install-app-btn" hidden>
+          <span>تثبيت المتجر</span>
+        </button>
         <button
           type="button"
           class="btn-manage"
           id="manager-open-btn"
-          aria-label="إدارة التطبيقات محلياً"
+          aria-label="فتح استوديو إدارة المتجر"
         >
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M12 5v14M5 12h14" stroke-linecap="round" />
+            <rect x="3" y="3" width="8" height="8" rx="2" />
+            <rect x="13" y="3" width="8" height="8" rx="2" />
+            <rect x="3" y="13" width="8" height="8" rx="2" />
+            <path d="M17 13v8M13 17h8" stroke-linecap="round" />
           </svg>
-          <span>إدارة المتجر</span>
+          <span>استوديو المتجر</span>
         </button>
         <button
           type="button"
@@ -107,7 +119,8 @@
         rel="noopener noreferrer"
         class="mobile-link"
       >موقعي الشخصي</a>
-      <button type="button" class="mobile-manage-btn" id="mobile-manager-btn">إدارة المتجر وإضافة تطبيق</button>
+      <button type="button" class="mobile-link mobile-install-btn" id="mobile-install-btn" hidden>تثبيت المتجر كتطبيق</button>
+      <button type="button" class="mobile-manage-btn" id="mobile-manager-btn">فتح استوديو إدارة المتجر</button>
     </div>
   </header>
 
@@ -190,7 +203,7 @@
           <div class="store-stats" aria-label="ملخص المتجر">
             <div class="stat-pill">
               <strong id="stat-total">2</strong>
-              <span>تطبيقات متاحة</span>
+              <span>تطبيقات منشورة</span>
             </div>
             <div class="stat-pill">
               <strong id="stat-screens">8</strong>
@@ -277,13 +290,13 @@
     <!-- مميزات المتجر -->
     <section class="section" id="features">
       <div class="container">
-        <div class="section-header reveal">
+        <div class="section-head-center reveal" style="max-width:680px;margin-bottom:2.6rem;">
           <div class="kicker">
             <span class="kicker-line" aria-hidden="true"></span>
             <span>تجربة أفضل</span>
           </div>
           <h2 class="section-title">لماذا متجر محمود رائد؟</h2>
-          <p class="section-desc">صُمّم المتجر ليكون أسرع وأوضح وأكثر تنظيماً من صفحات التحميل التقليدية.</p>
+          <p class="section-desc">صُمّم المتجر ليكون أسرع وأوضح مع استوديو إدارة متكامل يعمل كتطبيق مستقل.</p>
         </div>
 
         <div class="features-grid">
@@ -311,22 +324,25 @@
           <article class="feature-card glass-surface reveal reveal-delay-2">
             <div class="feature-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
-                <path d="M12 20.5l-7.2-6.8A4.8 4.8 0 0 1 11.6 7l.4.4.4-.4a4.8 4.8 0 0 1 6.8 6.7L12 20.5z" stroke-linejoin="round" />
+                <rect x="3" y="3" width="8" height="8" rx="2" />
+                <rect x="13" y="3" width="8" height="8" rx="2" />
+                <rect x="3" y="13" width="8" height="8" rx="2" />
+                <path d="M17 13v8M13 17h8" stroke-linecap="round" />
               </svg>
             </div>
-            <h3>مفضلة ومشاركة سريعة</h3>
-            <p>احفظ تطبيقاتك المفضلة للرجوع إليها لاحقاً وانسخ رابط أي تطبيق أو شاركه بنقرة واحدة.</p>
+            <h3>استوديو إدارة كتطبيق</h3>
+            <p>محرر كامل الشاشة مع رفع الصور من الجهاز ومعاينة مباشرة للبطاقة وترتيب ومسودات وحفظ تلقائي.</p>
           </article>
 
           <article class="feature-card glass-surface reveal">
             <div class="feature-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
-                <rect x="3" y="4" width="18" height="16" rx="2.5" />
-                <path d="M8 10h8M8 14h5" stroke-linecap="round" />
+                <rect x="6" y="2" width="12" height="20" rx="3" />
+                <path d="M10 18h4" stroke-linecap="round" />
               </svg>
             </div>
-            <h3>إدارة وتصدير مرن</h3>
-            <p>لوحة إدارة محلية تتيح إضافة تطبيقات جديدة أو تعديلها مع تصدير واستيراد نسخة احتياطية بسهولة.</p>
+            <h3>قابل للتثبيت على جهازك</h3>
+            <p>أيقونة مخصصة ودعم تثبيت المتجر كتطبيق مستقل على الهاتف وسطح المكتب للوصول الفوري.</p>
           </article>
         </div>
       </div>
@@ -426,12 +442,13 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <span class="brand-mark brand-mark-sm" aria-hidden="true">م</span>
+        <img src="assets/store-favicon.svg" alt="" class="brand-logo-sm" />
         <span>متجر محمود رائد — جميع الحقوق محفوظة © 2026</span>
       </div>
       <div class="footer-links">
         <a href="https://bbbfhjhfhfhfb-creator.github.io/mahmoud-raed/" target="_blank" rel="noopener noreferrer">الموقع الشخصي</a>
         <a href="#catalog">التطبيقات</a>
+        <button type="button" class="footer-btn-link" id="footer-studio-btn">استوديو المتجر</button>
         <a href="#home">إلى الأعلى ↑</a>
       </div>
     </div>
@@ -454,6 +471,8 @@
             <div class="modal-badges" id="modal-badges"></div>
           </div>
         </div>
+
+        <div class="modal-specs-strip" id="modal-specs-strip"></div>
 
         <p id="modal-desc" class="modal-desc"></p>
 
@@ -510,92 +529,291 @@
     </div>
   </div>
 
-  <!-- لوحة الإدارة المحلية المحسّنة -->
-  <div class="modal-overlay" id="manager-modal" role="dialog" aria-modal="true" aria-labelledby="manager-title" hidden>
-    <div class="modal-card modal-manager">
-      <div class="modal-head">
-        <div>
-          <span class="modal-cat-badge">إدارة محلية</span>
-          <h3 id="manager-title">إدارة تطبيقات المتجر</h3>
-        </div>
-        <button type="button" class="modal-close" id="manager-close" aria-label="إغلاق لوحة الإدارة">×</button>
-      </div>
-
-      <div class="modal-body">
-        <div class="manager-notice">
-          <strong>تنويه مهم:</strong> التغييرات التي تضيفها هنا تُحفظ على هذا المتصفح فقط لتجربة الإدارة وتجهيز البيانات. لنشر التطبيقات الجديدة لجميع الزوار، استخدم زر <strong>تصدير نسخة احتياطية</strong> وأرسل الملف أو أضفه إلى مستودع المتجر.
+  <!-- استوديو إدارة المتجر المتكامل (واجهة تطبيق كامل الشاشة) -->
+  <div class="studio-overlay" id="studio-shell" role="dialog" aria-modal="true" aria-label="استوديو إدارة متجر محمود رائد" hidden>
+    <div class="studio-app">
+      <!-- شريط التطبيق العلوي -->
+      <header class="studio-topbar">
+        <div class="studio-brand">
+          <img src="assets/store-favicon.svg" alt="" class="studio-brand-icon" />
+          <div>
+            <strong>استوديو المتجر</strong>
+            <small id="studio-status-text">متصل · الحفظ محلي على هذا الجهاز</small>
+          </div>
         </div>
 
-        <form class="manager-form" id="manager-form" novalidate>
-          <input type="hidden" id="edit-app-id" value="" />
-          <h4 id="manager-form-heading">إضافة تطبيق جديد</h4>
+        <div class="studio-top-actions">
+          <button type="button" class="btn-chip studio-new-btn" id="studio-new-app-btn">
+            <span>+ تطبيق جديد</span>
+          </button>
+          <button type="button" class="studio-close-btn" id="studio-close-btn" aria-label="العودة إلى المتجر">
+            <span>العودة للمتجر</span>
+            <span>×</span>
+          </button>
+        </div>
+      </header>
 
-          <div class="form-row-2">
-            <div class="form-group">
-              <label for="app-name">اسم التطبيق *</label>
-              <input type="text" id="app-name" placeholder="مثال: منظّم المهام الذكي" required />
+      <div class="studio-workspace">
+        <!-- قائمة جانبية (سطح مكتب) / شريط سفلي (هاتف) -->
+        <aside class="studio-sidebar" aria-label="أقسام الاستوديو">
+          <button type="button" class="studio-nav-item active" data-studio-tab="apps">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="8" height="8" rx="2" /><rect x="13" y="3" width="8" height="8" rx="2" /><rect x="3" y="13" width="8" height="8" rx="2" /><rect x="13" y="13" width="8" height="8" rx="2" /></svg>
+            <span>التطبيقات</span>
+            <b class="studio-badge-num" id="studio-nav-count">0</b>
+          </button>
+          <button type="button" class="studio-nav-item" data-studio-tab="editor">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 20h9" stroke-linecap="round" /><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" stroke-linejoin="round" /></svg>
+            <span>المحرر</span>
+          </button>
+          <button type="button" class="studio-nav-item" data-studio-tab="backup">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            <span>النسخ والإعدادات</span>
+          </button>
+        </aside>
+
+        <!-- محتوى التبويبات -->
+        <div class="studio-main">
+          <!-- تبويب 1: قائمة التطبيقات -->
+          <section class="studio-pane active" data-pane="apps">
+            <div class="studio-pane-head">
+              <div>
+                <h2>إدارة التطبيقات</h2>
+                <p>رتّب تطبيقاتك، تحكم بالنشر والمسودات، انسخ، أو افتح أي تطبيق للتعديل المباشر.</p>
+              </div>
+              <div class="studio-mini-stats">
+                <span>المنشورة: <strong id="st-pub-count">0</strong></span>
+                <span>المسودات: <strong id="st-draft-count">0</strong></span>
+              </div>
             </div>
-            <div class="form-group">
-              <label for="app-category">التصنيف *</label>
-              <select id="app-category">
-                <option value="خرائط وملاحة">خرائط وملاحة</option>
-                <option value="إنتاجية">إنتاجية</option>
-                <option value="تعليم">تعليم</option>
-                <option value="أدوات">أدوات</option>
+
+            <div class="studio-filter-bar">
+              <div class="search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7" /><path d="M21 21l-4.3-4.3" stroke-linecap="round" /></svg>
+                <input type="search" id="studio-search" placeholder="ابحث داخل تطبيقات الاستوديو..." />
+              </div>
+              <select id="studio-status-filter" aria-label="تصفية حسب الحالة">
+                <option value="all">كل الحالات</option>
+                <option value="published">المنشورة فقط</option>
+                <option value="draft">المسودات فقط</option>
               </select>
             </div>
-          </div>
 
-          <div class="form-row-2">
-            <div class="form-group">
-              <label for="app-tagline">وصف مختصر (شعار)</label>
-              <input type="text" id="app-tagline" placeholder="مثال: سريع · عملي · عربي" />
+            <div class="studio-apps-list" id="studio-apps-list"></div>
+          </section>
+
+          <!-- تبويب 2: المحرر المتكامل مع معاينة حية -->
+          <section class="studio-pane" data-pane="editor">
+            <div class="editor-mobile-switch" role="tablist" aria-label="التبديل بين المحرر والمعاينة">
+              <button type="button" class="ed-switch-btn active" data-ed-view="form">تحرير البيانات</button>
+              <button type="button" class="ed-switch-btn" data-ed-view="preview">معاينة البطاقة</button>
             </div>
-            <div class="form-group">
-              <label for="app-badge">شارة الحالة</label>
-              <input type="text" id="app-badge" placeholder="مثال: متاح مجاناً" />
+
+            <div class="editor-grid" data-view="form" id="editor-grid">
+              <form class="editor-form" id="studio-editor-form" novalidate>
+                <input type="hidden" id="ed-id" value="" />
+
+                <div class="editor-head-bar">
+                  <div>
+                    <h2 id="ed-heading">إضافة تطبيق جديد</h2>
+                    <small id="ed-autosave-label">جاهز للتحرير</small>
+                  </div>
+                  <div class="ed-visibility-toggle">
+                    <label class="switch-label">
+                      <input type="checkbox" id="ed-published" checked />
+                      <span>منشور في المتجر</span>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- المعلومات الأساسية -->
+                <div class="editor-group">
+                  <h3>المعلومات الأساسية</h3>
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="ed-name">اسم التطبيق *</label>
+                      <input type="text" id="ed-name" placeholder="مثال: منظّم المهام الذكي" required />
+                    </div>
+                    <div class="form-group">
+                      <label for="ed-category">التصنيف *</label>
+                      <select id="ed-category">
+                        <option value="خرائط وملاحة">خرائط وملاحة</option>
+                        <option value="إنتاجية">إنتاجية</option>
+                        <option value="تعليم">تعليم</option>
+                        <option value="أدوات">أدوات</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="ed-tagline">العبارة المختصرة</label>
+                      <input type="text" id="ed-tagline" placeholder="مثال: سريع · عملي · عربي" />
+                    </div>
+                    <div class="form-group">
+                      <label for="ed-badge">شارة الحالة</label>
+                      <input type="text" id="ed-badge" placeholder="مثال: متاح مجاناً" />
+                    </div>
+                  </div>
+
+                  <div class="form-row-3">
+                    <div class="form-group">
+                      <label for="ed-version">الإصدار</label>
+                      <input type="text" id="ed-version" placeholder="مثال: 1.0" />
+                    </div>
+                    <div class="form-group">
+                      <label for="ed-size">الحجم التقريبي</label>
+                      <input type="text" id="ed-size" placeholder="مثال: 24 ميجابايت" />
+                    </div>
+                    <div class="form-group">
+                      <label for="ed-platform">المنصة</label>
+                      <input type="text" id="ed-platform" placeholder="مثال: أندرويد" />
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="ed-desc">الوصف الكامل *</label>
+                    <textarea id="ed-desc" rows="3" placeholder="اشرح فكرة التطبيق وفائدته للمستخدم..." required></textarea>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="ed-link">رابط التحميل المباشر *</label>
+                    <input type="url" id="ed-link" placeholder="أدخل رابط التحميل الكامل" required />
+                  </div>
+                </div>
+
+                <!-- الأيقونة -->
+                <div class="editor-group">
+                  <h3>أيقونة التطبيق</h3>
+                  <div class="icon-editor-row">
+                    <img id="ed-icon-preview" src="assets/store-icon-192.png" alt="معاينة الأيقونة" class="ed-icon-thumb" />
+                    <div class="icon-editor-controls">
+                      <div class="upload-row">
+                        <label class="btn-chip upload-btn">
+                          <span>رفع صورة من الجهاز</span>
+                          <input type="file" id="ed-icon-file" accept="image/*" hidden />
+                        </label>
+                        <button type="button" class="btn-chip" id="ed-icon-clear">استخدام الافتراضي</button>
+                      </div>
+                      <input type="url" id="ed-icon-url" placeholder="أو الصق رابط صورة الأيقونة..." />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- لقطات الشاشة -->
+                <div class="editor-group">
+                  <div class="group-head-row">
+                    <h3>لقطات الشاشة</h3>
+                    <label class="btn-chip upload-btn">
+                      <span>+ رفع لقطات من الجهاز</span>
+                      <input type="file" id="ed-shots-file" accept="image/*" multiple hidden />
+                    </label>
+                  </div>
+                  <div class="add-inline-row">
+                    <input type="url" id="ed-shot-url-input" placeholder="أو أضف رابط لقطة شاشة..." />
+                    <button type="button" class="btn-chip" id="ed-shot-add-btn">إضافة</button>
+                  </div>
+                  <div class="ed-shots-grid" id="ed-shots-grid"></div>
+                </div>
+
+                <!-- المزايا والوسوم -->
+                <div class="editor-group">
+                  <h3>أبرز المزايا</h3>
+                  <div class="add-inline-row">
+                    <input type="text" id="ed-feat-input" placeholder="اكتب ميزة جديدة ثم اضغط إضافة..." />
+                    <button type="button" class="btn-chip" id="ed-feat-add-btn">+ إضافة</button>
+                  </div>
+                  <ul class="ed-chips-list" id="ed-feat-list"></ul>
+                </div>
+
+                <div class="editor-group">
+                  <h3>الوسوم البارزة (تظهر في الواجهة المميزة)</h3>
+                  <div class="add-inline-row">
+                    <input type="text" id="ed-tag-input" placeholder="مثال: واجهة عربية" />
+                    <button type="button" class="btn-chip" id="ed-tag-add-btn">+ إضافة</button>
+                  </div>
+                  <div class="ed-tags-wrap" id="ed-tag-list"></div>
+                </div>
+
+                <div class="editor-submit-bar">
+                  <button type="submit" class="btn btn-primary" id="ed-save-btn">حفظ ونشر التطبيق</button>
+                  <button type="button" class="btn btn-secondary" id="ed-reset-btn">تفريغ المحرر</button>
+                </div>
+              </form>
+
+              <!-- معاينة البطاقة الحية -->
+              <div class="editor-preview-col">
+                <div class="preview-sticky">
+                  <div class="preview-label">معاينة حية كما يراها الزائر</div>
+                  <div id="live-preview-card" class="live-preview-slot"></div>
+                </div>
+              </div>
             </div>
-          </div>
+          </section>
 
-          <div class="form-group">
-            <label for="app-desc">الوصف الكامل *</label>
-            <textarea id="app-desc" rows="3" placeholder="اكتب وصفاً واضحاً لمزايا التطبيق واستخدامه..." required></textarea>
-          </div>
-
-          <div class="form-row-2">
-            <div class="form-group">
-              <label for="app-link">رابط التحميل *</label>
-              <input type="url" id="app-link" placeholder="أدخل رابط التحميل المباشر" required />
+          <!-- تبويب 3: النسخ الاحتياطي والإعدادات -->
+          <section class="studio-pane" data-pane="backup">
+            <div class="studio-pane-head">
+              <div>
+                <h2>النسخ الاحتياطي وإعدادات التطبيق</h2>
+                <p>احفظ بياناتك، انقلها لجهاز آخر، أو ثبّت المتجر كتطبيق على هاتفك.</p>
+              </div>
             </div>
-            <div class="form-group">
-              <label for="app-icon">رابط الأيقونة (اختياري)</label>
-              <input type="url" id="app-icon" placeholder="رابط صورة الأيقونة إن وجد" />
+
+            <div class="manager-notice">
+              <strong>تنويه مهم:</strong> التعديلات داخل الاستوديو تُحفظ فوراً على هذا المتصفح فقط. لنشر أي تطبيق جديد لجميع الزوار على الإنترنت، استخدم زر <strong>نسخ كود النشر</strong> أو <strong>تصدير نسخة احتياطية</strong> لتحديث ملفات المتجر على مستودع المستضيف.
             </div>
-          </div>
 
-          <div class="form-group">
-            <label for="app-features">أبرز المزايا (سطر لكل ميزة)</label>
-            <textarea id="app-features" rows="3" placeholder="واجهة عربية سهلة الاستخدام&#10;أداء سريع على الهواتف&#10;تحديثات مستمرة"></textarea>
-          </div>
+            <div class="backup-stats-grid">
+              <div class="bstat-card">
+                <strong id="bk-total">0</strong>
+                <span>إجمالي التطبيقات</span>
+              </div>
+              <div class="bstat-card">
+                <strong id="bk-pub">0</strong>
+                <span>منشورة</span>
+              </div>
+              <div class="bstat-card">
+                <strong id="bk-draft">0</strong>
+                <span>مسودات مخفية</span>
+              </div>
+              <div class="bstat-card">
+                <strong id="bk-shots">0</strong>
+                <span>لقطات شاشة</span>
+              </div>
+            </div>
 
-          <div class="manager-form-actions">
-            <button type="submit" class="btn btn-primary" id="manager-submit-btn">إضافة التطبيق</button>
-            <button type="button" class="btn btn-secondary" id="manager-cancel-edit" hidden>إلغاء التعديل</button>
-          </div>
-        </form>
+            <div class="editor-group">
+              <h3>مساحة التخزين المحلية</h3>
+              <div class="storage-meter">
+                <div class="storage-meter-bar" id="storage-meter-bar"></div>
+              </div>
+              <small id="storage-meter-text" class="storage-hint">جاري الحساب...</small>
+            </div>
 
-        <div class="manager-backup-bar">
-          <button type="button" class="btn-chip" id="export-json-btn">تصدير نسخة احتياطية</button>
-          <label class="btn-chip file-label">
-            <span>استيراد ملف</span>
-            <input type="file" id="import-json-input" accept="application/json" hidden />
-          </label>
-          <button type="button" class="btn-chip danger-chip" id="reset-default-btn">استعادة الافتراضي</button>
-        </div>
-
-        <div class="manager-list-wrap">
-          <h4>التطبيقات الحالية (<span id="manager-count">0</span>)</h4>
-          <div class="manager-list" id="manager-list"></div>
+            <div class="backup-actions-grid">
+              <button type="button" class="backup-action-card" id="bk-export-btn">
+                <strong>تصدير نسخة احتياطية</strong>
+                <small>حفظ كل التطبيقات والصور في ملف واحد على جهازك</small>
+              </button>
+              <label class="backup-action-card file-label">
+                <strong>استيراد نسخة احتياطية</strong>
+                <small>استعادة قائمة التطبيقات من ملف محفوظ مسبقاً</small>
+                <input type="file" id="bk-import-input" accept="application/json" hidden />
+              </label>
+              <button type="button" class="backup-action-card" id="bk-copy-code-btn">
+                <strong>نسخ كود النشر للمستودع</strong>
+                <small>نسخ قائمة التطبيقات جاهزة للصق في ملف البيانات</small>
+              </button>
+              <button type="button" class="backup-action-card" id="bk-install-btn">
+                <strong>تثبيت المتجر كتطبيق</strong>
+                <small>إضافة أيقونة المتجر إلى الشاشة الرئيسية للجهاز</small>
+              </button>
+              <button type="button" class="backup-action-card is-danger" id="bk-reset-btn">
+                <strong>استعادة التطبيقات الافتراضية</strong>
+                <small>إعادة المتجر إلى حالة البداية الأصلية</small>
+              </button>
+            </div>
+          </section>
         </div>
       </div>
     </div>
